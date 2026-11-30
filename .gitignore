@@ -12,3 +12,5 @@ frontend/playwright-report/
 .env
 .env.local
 backend/.env
+test.csv
+sample_submission.csv
