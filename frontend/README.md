@@ -10,9 +10,9 @@ npm install
 npm run dev
 ```
 
-The app uses `VITE_API_BASE_URL`, defaulting to `http://127.0.0.1:8000`.
+The app uses same-origin `/api` requests. In local development, Vite proxies `/api` to `http://127.0.0.1:8000`.
 
-Copy `.env.example` to `.env.local` and adjust it when the FastAPI backend is hosted elsewhere.
+Copy `.env.example` to `.env.local` only if a different API origin is intentionally needed.
 
 ## Validation
 

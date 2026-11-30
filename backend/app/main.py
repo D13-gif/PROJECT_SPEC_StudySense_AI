@@ -30,6 +30,9 @@ app = FastAPI(
     title="StudySense AI API",
     version="1.0.0",
     description="FastAPI service for StudySense AI prediction and analytics.",
+    docs_url="/api/docs",
+    openapi_url="/api/openapi.json",
+    redoc_url="/api/redoc",
 )
 
 app.add_middleware(

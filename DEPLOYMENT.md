@@ -13,6 +13,17 @@ Keep the existing Streamlit application until the new frontend and backend pass 
 - Model artifacts: copied with the backend deployment
 - Dataset: `train.csv` is used by read-only summary and preview endpoints
 
+## Vercel multi-service project
+
+The root `vercel.json` deploys one Vercel project with two services:
+
+- `studysense-ai-api`: internal FastAPI service mounted by public `/api/*` rewrites
+- `frontend`: public Vite service for the SPA and all non-`/api/*` routes
+
+The frontend calls the same-origin `/api` paths. Local Vite development proxies `/api` to `http://127.0.0.1:8000`.
+
+The frontend declares a `STUDYSENSE_API_URL` service binding to the API. Browser code uses the public `/api` route rather than that runtime-only binding, so no internal URL is exposed or embedded during the Vite build.
+
 ## Backend on Render
 
 1. Create a new Render Web Service from this repository.

@@ -10,8 +10,8 @@ From the repository root:
 
 API documentation:
 
-- Swagger UI: `http://127.0.0.1:8000/docs`
-- OpenAPI JSON: `http://127.0.0.1:8000/openapi.json`
+- Swagger UI: `http://127.0.0.1:8000/api/docs`
+- OpenAPI JSON: `http://127.0.0.1:8000/api/openapi.json`
 
 ## Environment
 
