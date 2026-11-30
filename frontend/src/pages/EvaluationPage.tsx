@@ -47,11 +47,13 @@ function MetricTable({
   subtitle,
   linear,
   forest,
+  crossValidation = false,
 }: {
   title: string
   subtitle: string
   linear: MetricValues
   forest: MetricValues
+  crossValidation?: boolean
 }) {
   const rows = [
     { model: 'Linear Regression', ...linear },
@@ -78,9 +80,24 @@ function MetricTable({
             {rows.map((row) => (
               <tr key={row.model} className="border-b border-slate-100 last:border-0">
                 <td className="px-5 py-4 font-semibold text-slate-900">{row.model}</td>
-                <td className="px-5 py-4 text-slate-700">{formatMetric(row.mae, 6)}</td>
-                <td className="px-5 py-4 text-slate-700">{formatMetric(row.rmse, 6)}</td>
-                <td className="px-5 py-4 text-slate-700">{formatMetric(row.r2, 9)}</td>
+                <td className="px-5 py-4 text-slate-700">
+                  {formatMetric(row.mae, 6)}
+                  {crossValidation && row.std_mae !== undefined && (
+                    <span className="block text-xs text-slate-400">± {formatMetric(row.std_mae, 6)}</span>
+                  )}
+                </td>
+                <td className="px-5 py-4 text-slate-700">
+                  {formatMetric(row.rmse, 6)}
+                  {crossValidation && row.std_rmse !== undefined && (
+                    <span className="block text-xs text-slate-400">± {formatMetric(row.std_rmse, 6)}</span>
+                  )}
+                </td>
+                <td className="px-5 py-4 text-slate-700">
+                  {formatMetric(row.r2, 9)}
+                  {crossValidation && row.std_r2 !== undefined && (
+                    <span className="block text-xs text-slate-400">± {formatMetric(row.std_r2, 9)}</span>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -176,6 +193,7 @@ export function EvaluationPage() {
           subtitle={`${evaluation.cross_validation.folds}-fold pada data training; random_state=${evaluation.cross_validation.random_state}`}
           linear={evaluation.cross_validation.baseline_linear_regression}
           forest={evaluation.cross_validation.random_forest}
+          crossValidation
         />
       </section>
 

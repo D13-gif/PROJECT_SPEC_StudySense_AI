@@ -25,6 +25,9 @@ export interface MetricValues {
   mae: number
   rmse: number
   r2: number
+  std_mae?: number
+  std_rmse?: number
+  std_r2?: number
 }
 
 export interface PredictionRequest {

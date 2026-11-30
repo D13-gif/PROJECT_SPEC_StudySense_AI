@@ -108,13 +108,19 @@ rf_cv_results = cross_validate(
 )
 
 def cv_summary(results):
+    fold_mae = [-float(v) for v in results["test_mae"]]
+    fold_rmse = [-float(v) for v in results["test_rmse"]]
+    fold_r2 = [float(v) for v in results["test_r2"]]
     return {
         "mae": float(-results["test_mae"].mean()),
         "rmse": float(-results["test_rmse"].mean()),
         "r2": float(results["test_r2"].mean()),
-        "fold_mae": [-float(v) for v in results["test_mae"]],
-        "fold_rmse": [-float(v) for v in results["test_rmse"]],
-        "fold_r2": [float(v) for v in results["test_r2"]],
+        "std_mae": float(np.std(fold_mae, ddof=1)),
+        "std_rmse": float(np.std(fold_rmse, ddof=1)),
+        "std_r2": float(np.std(fold_r2, ddof=1)),
+        "fold_mae": fold_mae,
+        "fold_rmse": fold_rmse,
+        "fold_r2": fold_r2,
     }
 
 MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)

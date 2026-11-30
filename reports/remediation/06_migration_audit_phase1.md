@@ -273,6 +273,17 @@ The React/FastAPI migration is implemented in parallel with the existing Streaml
 
 No public URL exists until the user deploys with provider credentials. No push or deployment was performed.
 
+# Ringkasan 5-Fold Cross-Validation
+
+Nilai berikut dihitung ulang dari konfigurasi 5-fold shuffled yang sama (`shuffle=True`, `random_state=42`) pada data training. Standar deviasi dilaporkan sebagai standar deviasi sampel (`n−1`) dari lima fold.
+
+| Model | MAE mean ± SD | RMSE mean ± SD | R² mean ± SD |
+|---|---|---|---|
+| Linear Regression | 0.002491 ± 0.000022 | 0.002871 ± 0.000017 | 0.999999968 ± 0.000000001 |
+| Random Forest | 2.174645 ± 0.031316 | 2.740426 ± 0.035073 | 0.970839052 ± 0.001414556 |
+
+`metrics.json` sekarang menyimpan nilai rata-rata, standar deviasi sampel, dan nilai dari masing-masing lima fold untuk kedua model. Hasil holdout tetap menjadi hasil evaluasi utama karena jumlah fold individual tidak pernah menggantikan holdout final.
+
 # StudySense AI - Phase 10 Deployment Preparation
 
 ## Prepared
