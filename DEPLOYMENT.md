@@ -29,7 +29,7 @@ The frontend declares a `STUDYSENSE_API_URL` service binding to the API. Browser
 1. Create a new Render Web Service from this repository.
 2. Use `render.yaml` Blueprint, or configure manually:
    - Runtime: Python
-   - Build command: `pip install -r requirements.txt`
+   - Build command: `pip install -r backend/requirements.txt`
    - Start command: `uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT`
    - Health check: `/api/health`
 3. Set `CORS_ALLOWED_ORIGINS` to the exact deployed frontend origin.
