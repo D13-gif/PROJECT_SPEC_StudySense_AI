@@ -1,0 +1,153 @@
+{
+  "model_name": "RandomForestRegressor",
+  "target": "productivity_score",
+  "features": [
+    "age",
+    "gender",
+    "study_hours_per_day",
+    "sleep_hours",
+    "phone_usage_hours",
+    "social_media_hours",
+    "youtube_hours",
+    "gaming_hours",
+    "breaks_per_day",
+    "coffee_intake_mg",
+    "exercise_minutes",
+    "assignments_completed",
+    "attendance_percentage",
+    "stress_level",
+    "focus_score"
+  ],
+  "numeric_features": [
+    "age",
+    "study_hours_per_day",
+    "sleep_hours",
+    "phone_usage_hours",
+    "social_media_hours",
+    "youtube_hours",
+    "gaming_hours",
+    "breaks_per_day",
+    "coffee_intake_mg",
+    "exercise_minutes",
+    "assignments_completed",
+    "attendance_percentage",
+    "stress_level",
+    "focus_score"
+  ],
+  "categorical_features": [
+    "gender"
+  ],
+  "dropped_columns": [
+    "id",
+    "student_id",
+    "final_grade",
+    "productivity_score"
+  ],
+  "random_state": 42,
+  "parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 20,
+    "max_features": 1.0,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 3,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 174,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "trained_at": "2026-11-30T19:49:58.549886+00:00",
+  "source": {
+    "name": "Student Productivity Prediction Challenge",
+    "url": "https://www.kaggle.com/competitions/student-performance-prediction-machine-learning-challenge/data"
+  },
+  "evaluation": {
+    "method": "holdout plus 5-fold cross-validation",
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "library_versions": {
+    "python": "3.14.4",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "ranges": {
+    "age": {
+      "min": 17.0,
+      "max": 29.0
+    },
+    "study_hours_per_day": {
+      "min": 0.5,
+      "max": 10.0
+    },
+    "sleep_hours": {
+      "min": 3.0,
+      "max": 10.0
+    },
+    "phone_usage_hours": {
+      "min": 0.5,
+      "max": 12.0
+    },
+    "social_media_hours": {
+      "min": 0.0,
+      "max": 8.0
+    },
+    "youtube_hours": {
+      "min": 0.0,
+      "max": 6.0
+    },
+    "gaming_hours": {
+      "min": 0.0,
+      "max": 6.0
+    },
+    "breaks_per_day": {
+      "min": 1.0,
+      "max": 14.0
+    },
+    "coffee_intake_mg": {
+      "min": 0.0,
+      "max": 499.0
+    },
+    "exercise_minutes": {
+      "min": 0.0,
+      "max": 119.0
+    },
+    "assignments_completed": {
+      "min": 0.0,
+      "max": 19.0
+    },
+    "attendance_percentage": {
+      "min": 40.0,
+      "max": 100.0
+    },
+    "stress_level": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "focus_score": {
+      "min": 30.0,
+      "max": 99.0
+    }
+  },
+  "categories": {
+    "gender": [
+      "Female",
+      "Male",
+      "Other"
+    ]
+  },
+  "metrics": {
+    "mae": 2.114337250902782,
+    "rmse": 2.6678347741018547,
+    "r2": 0.9729205017174146
+  }
+}
